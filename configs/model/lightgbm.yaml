@@ -1,0 +1,13 @@
+model_type: lightgbm
+model_name: LightGBM Churn Classifier
+
+params:
+  n_estimators: 200
+  max_depth: 6
+  learning_rate: 0.1
+  num_leaves: 31
+  subsample: 0.8
+  colsample_bytree: 0.8
+  is_unbalance: true
+  random_state: 42
+  verbose: -1
