@@ -8,10 +8,9 @@ from prefect import flow, task
 
 from churn_prediction.config import get_processing_config, get_settings
 from churn_prediction.data.ingestion import load_csv
-from churn_prediction.data.processing import build_preprocessor, clean_data, split_data
+from churn_prediction.data.processing import clean_data, split_data
 from churn_prediction.data.validation import validate_quality, validate_schema
 from churn_prediction.features.engineering import add_engineered_features
-from churn_prediction.models.evaluate import evaluate_model, generate_evaluation_artifacts
 from churn_prediction.models.train import train_model
 from churn_prediction.utils.io import ensure_dir
 

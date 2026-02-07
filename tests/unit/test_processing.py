@@ -2,9 +2,8 @@
 
 import numpy as np
 import pandas as pd
-import pytest
 
-from churn_prediction.config import DataProcessingConfig, get_processing_config
+from churn_prediction.config import get_processing_config
 from churn_prediction.data.processing import build_preprocessor, clean_data, split_data
 from churn_prediction.data.validation import validate_quality, validate_schema
 

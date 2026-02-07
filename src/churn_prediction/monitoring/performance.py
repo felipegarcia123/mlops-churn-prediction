@@ -43,7 +43,6 @@ def generate_performance_report(
         report.save_html(str(report_path))
         logger.info(f"Performance report saved to {report_path}")
 
-        result = report.as_dict()
         return {"report_generated": True, "path": str(report_path)}
 
     logger.warning("Skipping performance report: predictions or target not available")

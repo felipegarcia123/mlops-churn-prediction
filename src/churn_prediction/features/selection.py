@@ -18,5 +18,6 @@ def select_by_mutual_info(
     mi_df = mi_df.sort_values("mi_score", ascending=False)
 
     selected = mi_df[mi_df["mi_score"] > threshold]["feature"].tolist()
-    logger.info(f"Selected {len(selected)}/{len(X_numeric.columns)} features by MI (threshold={threshold})")
+    n_total = len(X_numeric.columns)
+    logger.info(f"Selected {len(selected)}/{n_total} features by MI (threshold={threshold})")
     return selected

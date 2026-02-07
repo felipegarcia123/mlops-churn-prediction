@@ -31,7 +31,7 @@ def check_and_alert(drift_results: dict, performance_results: dict) -> list[Aler
             alerts.append(
                 Alert(
                     severity=Severity.CRITICAL,
-                    message=f"Significant data drift detected: {drift_share:.0%} of features drifted",
+                    message=f"Significant drift: {drift_share:.0%} of features drifted",
                     action="Retrain model immediately",
                 )
             )

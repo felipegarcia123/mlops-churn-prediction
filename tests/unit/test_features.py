@@ -2,7 +2,6 @@
 
 import numpy as np
 import pandas as pd
-import pytest
 
 from churn_prediction.features.engineering import add_engineered_features
 

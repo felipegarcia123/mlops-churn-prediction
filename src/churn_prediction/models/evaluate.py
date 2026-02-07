@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 import joblib
-import numpy as np
 import pandas as pd
 from loguru import logger
 from sklearn.metrics import (
@@ -68,7 +67,7 @@ def generate_evaluation_artifacts(
     fpr, tpr, thresholds = roc_curve(y_test, y_proba)
     roc_data = [
         {"fpr": float(fp), "tpr": float(tp)}
-        for fp, tp in zip(fpr, tpr)
+        for fp, tp in zip(fpr, tpr, strict=False)
     ]
     with open(output_dir / "roc_curve.json", "w") as f:
         json.dump(roc_data, f, indent=2)

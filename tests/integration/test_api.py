@@ -21,12 +21,13 @@ def mock_model():
     categorical_features = ["InternetService", "Contract", "PaymentMethod",
                             "MultipleLines", "OnlineSecurity", "OnlineBackup",
                             "DeviceProtection", "TechSupport", "StreamingTV",
-                            "StreamingMovies"]
+                            "StreamingMovies", "tenure_group"]
 
     preprocessor = ColumnTransformer(
         transformers=[
             ("num", StandardScaler(), numeric_features),
-            ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), categorical_features),
+            ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False),
+             categorical_features),
         ],
         remainder="passthrough",
     )
@@ -53,7 +54,8 @@ def mock_model():
         "Contract": np.random.choice(["Month-to-month", "One year", "Two year"], n),
         "PaperlessBilling": np.random.choice([0, 1], n),
         "PaymentMethod": np.random.choice(
-            ["Electronic check", "Mailed check", "Bank transfer (automatic)", "Credit card (automatic)"], n
+            ["Electronic check", "Mailed check",
+             "Bank transfer (automatic)", "Credit card (automatic)"], n
         ),
         "MonthlyCharges": np.round(np.random.uniform(18, 120, n), 2),
         "TotalCharges": np.round(np.random.uniform(0, 8000, n), 2),

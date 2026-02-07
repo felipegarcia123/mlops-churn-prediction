@@ -2,7 +2,6 @@
 
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 import joblib
 import pandas as pd
@@ -12,7 +11,6 @@ from sklearn.pipeline import Pipeline
 
 from churn_prediction import __version__
 from churn_prediction.config import get_settings
-from churn_prediction.data.processing import clean_data
 from churn_prediction.features.engineering import add_engineered_features
 from churn_prediction.serving.schemas import (
     BatchRequest,

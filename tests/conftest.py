@@ -32,7 +32,8 @@ def raw_telco_df() -> pd.DataFrame:
         ),
         "PaperlessBilling": np.random.choice(["Yes", "No"], n),
         "PaymentMethod": np.random.choice(
-            ["Electronic check", "Mailed check", "Bank transfer (automatic)", "Credit card (automatic)"],
+            ["Electronic check", "Mailed check",
+             "Bank transfer (automatic)", "Credit card (automatic)"],
             n,
         ),
         "MonthlyCharges": np.round(np.random.uniform(18.0, 120.0, n), 2),

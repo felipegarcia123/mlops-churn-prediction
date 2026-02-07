@@ -11,7 +11,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
 from churn_prediction.config import (
-    DataProcessingConfig,
     get_processing_config,
     get_settings,
 )
