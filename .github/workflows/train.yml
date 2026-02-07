@@ -1,0 +1,52 @@
+name: Train Model
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_config:
+        description: "Model config file (without .yaml)"
+        required: false
+        default: "xgboost"
+        type: choice
+        options:
+          - xgboost
+          - lightgbm
+          - logistic_regression
+  schedule:
+    - cron: "0 6 * * 1"  # Every Monday at 6 AM
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -e .
+
+      - name: Install DVC
+        run: pip install "dvc[s3]"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Pull data with DVC
+        run: dvc pull
+
+      - name: Run training pipeline
+        env:
+          MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+        run: |
+          python -m churn_prediction.models.train \
+            --config configs/model/${{ github.event.inputs.model_config || 'xgboost' }}.yaml
+
+      - name: Push artifacts with DVC
+        run: dvc push
