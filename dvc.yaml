@@ -1,0 +1,38 @@
+stages:
+  prepare:
+    cmd: python -m churn_prediction.data.processing
+    deps:
+      - data/raw/telco_churn.csv
+      - src/churn_prediction/data/processing.py
+      - src/churn_prediction/data/ingestion.py
+      - src/churn_prediction/data/validation.py
+      - src/churn_prediction/features/engineering.py
+      - configs/data/processing.yaml
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python -m churn_prediction.models.train
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/churn_prediction/models/train.py
+      - configs/model/
+    outs:
+      - models/model.pkl
+    metrics:
+      - models/metrics.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m churn_prediction.models.evaluate
+    deps:
+      - data/processed/test.csv
+      - models/model.pkl
+      - src/churn_prediction/models/evaluate.py
+    plots:
+      - models/roc_curve.json:
+          cache: false
+      - models/confusion_matrix.json:
+          cache: false
