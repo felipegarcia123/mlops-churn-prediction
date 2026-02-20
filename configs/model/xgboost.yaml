@@ -11,4 +11,3 @@ params:
   scale_pos_weight: 2.8  # ~ratio of negative/positive for class imbalance
   eval_metric: logloss
   random_state: 42
-  use_label_encoder: false

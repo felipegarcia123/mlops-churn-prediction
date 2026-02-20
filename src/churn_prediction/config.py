@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     model_config = {"env_file": PROJECT_ROOT / ".env", "extra": "ignore"}
 
     # MLflow
-    mlflow_tracking_uri: str = "http://localhost:5000"
+    mlflow_tracking_uri: str = "sqlite:///mlflow.db"
     mlflow_experiment_name: str = "churn-prediction"
 
     # AWS

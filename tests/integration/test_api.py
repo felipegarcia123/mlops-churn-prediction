@@ -121,7 +121,7 @@ class TestPredictEndpoint:
 
 class TestPredictNoModel:
     def test_predict_without_model(self, sample_customer_data: dict) -> None:
-        app_module._model = None
         with TestClient(app) as client:
+            app_module._model = None  # Force no model after lifespan loads
             response = client.post("/predict", json=sample_customer_data)
             assert response.status_code == 503

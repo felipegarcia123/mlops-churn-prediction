@@ -8,6 +8,9 @@ features:
     - tenure
     - MonthlyCharges
     - TotalCharges
+    - charge_per_month
+    - charge_ratio
+    - num_services
 
   categorical:
     - InternetService
@@ -20,6 +23,7 @@ features:
     - TechSupport
     - StreamingTV
     - StreamingMovies
+    - tenure_group
 
   binary:
     - gender
